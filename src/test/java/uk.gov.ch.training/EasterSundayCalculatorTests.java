@@ -2,6 +2,7 @@ package uk.gov.ch.training;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.ArrayList;
 
@@ -29,13 +30,7 @@ public class EasterSundayCalculatorTests {
 	}
 
 	@ParameterizedTest
-	@CsvSource({
-		"1",
-		"1581",
-		"1582",
-		"2999",
-		"3000",
-	})
+	@ValueSource(ints = {1581,300,0,-2017, Integer.MIN_VALUE,Integer.MAX_VALUE})
 	void shouldThrowIllegalArgumentException(int year) {
 		if(year > 2999 || year < 1582){
 			assertThrows(IllegalArgumentException.class, ()->EasterSundayCalculator.CalculateEasterSunday(year));
