@@ -12,6 +12,7 @@ public class Main {
 			EasterCalculatorInput(in);
 		} while(WouldYouLikeToGoAgain(in));
 
+		in.close();
 	}
 
 	public static void EasterCalculatorInput(Scanner input){
