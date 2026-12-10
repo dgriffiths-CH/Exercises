@@ -28,4 +28,10 @@ public class EasterSundayCalculator {
 		return date;
 	}
 
+	public static String arrayToString(ArrayList<Integer> date) {
+
+		return "In the year " + date.get(2) +" Easter fell on : " + date.get(0)+"/"+ date.get(1);
+
+	}
+
 }
