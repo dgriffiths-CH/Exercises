@@ -15,7 +15,7 @@ public class EasterSundayCalculator {
 		int e = (b%4);
 		int f = (int)Math.floor((b+8)/25);
 		int g = (int)Math.floor((b-f + 1)/3);
-		int h = (int)((19*a)+b-d-g+15)%30;
+		int h = ((19*a)+b-d-g+15)%30;
 		int s = (int)Math.floor( c /4);
 		int k = c%4;
 		int q = (32 +(2*e) + (2*s) - h - k)%7;
