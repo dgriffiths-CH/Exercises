@@ -1,5 +1,6 @@
 package uk.gov.ch.training;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
@@ -73,6 +74,18 @@ public class FractionTest {
 	void toDoubleTest(int numerator, int denominator, double expectedDouble){
 		Fraction a = new Fraction(numerator, denominator);
 		assertEquals(expectedDouble, a.toDouble());
+	}
+
+	@Test
+	void emptyConstructorTest(){
+		Fraction a = new Fraction();
+		assertEquals(new Fraction(1,1).describe(),a.describe());
+	}
+
+	@Test
+	void numeratorConstructorTest() {
+		Fraction a = new Fraction(10);
+		assertEquals(new Fraction(10, 1).describe(), a.describe());
 	}
 
 }
