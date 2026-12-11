@@ -1,6 +1,5 @@
 package uk.gov.ch.training;
 
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
@@ -18,8 +17,8 @@ public class FractionTest {
 	void additionTest(int numerator1, int denominator1, int numerator2, int denominator2, int expectedNumerator, int expectedDenominator){
 		Fraction a = new Fraction(numerator1,denominator1);
 		Fraction b = new Fraction(numerator2,denominator2);
-		assertEquals(new Fraction(expectedNumerator,expectedDenominator).renderFraction(),Fraction.add(a,b).renderFraction());
-		assertEquals(new Fraction(expectedNumerator,expectedDenominator).renderFraction(),Fraction.add(b,a).renderFraction());
+		assertEquals(new Fraction(expectedNumerator,expectedDenominator).describe(),Fraction.add(a,b).describe());
+		assertEquals(new Fraction(expectedNumerator,expectedDenominator).describe(),Fraction.add(b,a).describe());
 	}
 
 	@ParameterizedTest
@@ -29,7 +28,7 @@ public class FractionTest {
 	})
 	void reductionTest(int numeratorIn, int denominatorIn, int expectedNumerator, int expectedDenominator){
 		Fraction a = new Fraction(numeratorIn,denominatorIn);
-		assertEquals(new Fraction(expectedNumerator,expectedDenominator).renderFraction(),a.reduceFraction().renderFraction());
+		assertEquals(new Fraction(expectedNumerator,expectedDenominator).describe(),a.reduceFraction().describe());
 	}
 
 	@ParameterizedTest
@@ -40,7 +39,7 @@ public class FractionTest {
 	void divisionTest(int numerator1, int denominator1, int numerator2, int denominator2, int expectedNumerator, int expectedDenominator){
 		Fraction a = new Fraction(numerator1,denominator1);
 		Fraction b = new Fraction(numerator2,denominator2);
-		assertEquals(new Fraction(expectedNumerator,expectedDenominator).renderFraction(),Fraction.divide(a,b).renderFraction());
+		assertEquals(new Fraction(expectedNumerator,expectedDenominator).describe(),Fraction.divide(a,b).describe());
 	}
 	@ParameterizedTest
 	@CsvSource({
@@ -51,7 +50,7 @@ public class FractionTest {
 	void subtractionTest(int numerator1, int denominator1, int numerator2, int denominator2, int expectedNumerator, int expectedDenominator){
 		Fraction a = new Fraction(numerator1,denominator1);
 		Fraction b = new Fraction(numerator2,denominator2);
-		assertEquals(new Fraction(expectedNumerator,expectedDenominator).renderFraction(),Fraction.subtract(a,b).renderFraction());
+		assertEquals(new Fraction(expectedNumerator,expectedDenominator).describe(),Fraction.subtract(a,b).describe());
 	}
 	@ParameterizedTest
 	@CsvSource({
@@ -62,8 +61,18 @@ public class FractionTest {
 	void multiplicationTest(int numerator1, int denominator1, int numerator2, int denominator2, int expectedNumerator, int expectedDenominator){
 		Fraction a = new Fraction(numerator1,denominator1);
 		Fraction b = new Fraction(numerator2,denominator2);
-		assertEquals(new Fraction(expectedNumerator,expectedDenominator).renderFraction(),Fraction.multiply(a,b).renderFraction());
-		assertEquals(new Fraction(expectedNumerator,expectedDenominator).renderFraction(),Fraction.multiply(b,a).renderFraction());
+		assertEquals(new Fraction(expectedNumerator,expectedDenominator).describe(),Fraction.multiply(a,b).describe());
+		assertEquals(new Fraction(expectedNumerator,expectedDenominator).describe(),Fraction.multiply(b,a).describe());
+	}
+
+	@ParameterizedTest
+	@CsvSource({
+		"1,2,0.5",
+		"100,1000,0.1"
+	})
+	void toDoubleTest(int numerator, int denominator, double expectedDouble){
+		Fraction a = new Fraction(numerator, denominator);
+		assertEquals(expectedDouble, a.toDouble());
 	}
 
 }

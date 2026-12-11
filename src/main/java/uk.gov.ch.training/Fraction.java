@@ -18,11 +18,13 @@ public class Fraction {
 		this(1,1);
 	}
 
-	public Fraction(double in){
 
+	public double toDouble(){
+		Fraction reduced = reduceFraction();
+		return (double) reduced.numerator / reduced.denominator;
 	}
 
-	public String renderFraction(){
+	public String describe(){
 		return numerator+"/"+denominator;
 	}
 
@@ -50,7 +52,7 @@ public class Fraction {
 			int returnNumerator = fraction1.numerator+fraction2.numerator;
 			return new Fraction(returnNumerator,fraction2.denominator);
 		} else{
-			int lcm= 0;
+			int lcm;
 			if(fraction2.denominator > fraction1.denominator){
 				lcm = lowestCommonMultiple(fraction2.denominator, fraction1.denominator);
 			} else {
@@ -76,7 +78,7 @@ public class Fraction {
 			int returnNumerator = fraction1.numerator-fraction2.numerator;
 			return new Fraction(returnNumerator,fraction2.denominator);
 		} else{
-			int lcm= 0;
+			int lcm;
 			if(fraction2.denominator > fraction1.denominator){
 				lcm = lowestCommonMultiple(fraction2.denominator, fraction1.denominator);
 			} else {
