@@ -75,7 +75,6 @@ public class FractionTest {
 		Fraction a = new Fraction(numerator, denominator);
 		assertEquals(expectedDouble, a.toDouble());
 	}
-
 	@Test
 	void emptyConstructorTest(){
 		Fraction a = new Fraction();

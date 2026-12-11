@@ -18,6 +18,33 @@ public class Fraction {
 		this(1,1);
 	}
 
+	public Fraction(double in){
+		this(doubleReducer(in).numerator,doubleReducer(in).denominator);
+	}
+
+	private static Fraction doubleReducer(double in){
+		int denominator = getDoubleDenominator(in);
+		int numerator = getDoubleNumerator(in);
+		return new Fraction(numerator,denominator).reduceFraction();
+	}
+	private static int getDoubleDenominator(double in){
+		String s = String.valueOf(in);
+		int decimalDigits = s.length()-1 - s.indexOf('.');
+		int denominator = 1;
+		for(int i = 0; i < decimalDigits; i++){
+			denominator*=10;
+		}
+		return denominator;
+	}
+	private static int getDoubleNumerator(double in){
+		String s = String.valueOf(in);
+		int decimalDigits = s.length()-1 - s.indexOf('.');
+		for(int i = 0; i < decimalDigits; i++){
+			in*=10;
+		}
+		return (int) Math.round(in);
+	}
+
 
 	public double toDouble(){
 		Fraction reduced = reduceFraction();
